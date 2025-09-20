@@ -54,6 +54,8 @@ const Portfolio = () => {
         <EducationSection data={portfolioData.education} />
         <ContactSection data={portfolioData.profile} />
       </main>
+      
+      <Toaster />
     </div>
   );
 };
