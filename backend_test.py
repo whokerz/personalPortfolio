@@ -348,14 +348,16 @@ class BackendTester:
         self.test_contact_form_valid_submission()
         self.test_contact_form_validation()
         
+        # Test database integration first (before rate limiting kicks in)
+        print("\n💾 Testing Database Integration...")
+        self.test_database_integration()
+        
         # Test security features
         print("\n🔒 Testing Security Features...")
         self.test_html_sanitization()
-        self.test_rate_limiting()
         
-        # Test database integration
-        print("\n💾 Testing Database Integration...")
-        self.test_database_integration()
+        # Test rate limiting last (as it may affect subsequent tests)
+        self.test_rate_limiting()
         
         # Print summary
         self.print_summary()
