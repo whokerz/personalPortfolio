@@ -1,0 +1,51 @@
+// Mock data for portfolio website
+export const portfolioData = {
+  profile: {
+    name: "Your Name",
+    title: "AI Generalist & Tech Explorer",
+    tagline: "8 years of wearing many hats, loving every step of the ride",
+    email: "your.email@example.com",
+    phone: "+1234567890",
+    whatsapp: "+1234567890",
+    bannerImage: "https://images.unsplash.com/photo-1646234182640-666bd4297a5b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBwYXN0ZWwlMjBvZmZpY2V8ZW58MHx8fHwxNzU4Mzc4ODgwfDA&ixlib=rb-4.1.0&q=85"
+  },
+  
+  about: {
+    mainContent: "I've been working at Noldor Technologies for the past 8 years, exploring the ever-evolving world of tech while wearing quite a few hats. From office assistant and personal assistant to project manager, front-end developer, \"make-it-pretty\" specialist, low-code developer, and app developer.",
+    journey: "Plenty of hats, plenty of challenges and honestly, I've loved every single step of the ride.",
+    growth: "These experiences have let me dive into all kinds of platforms, tools, and technologies, constantly building my skills while keeping things fresh and exciting. Stepping out of my comfort zone again and again has been where the real growth happens (even if it doesn't always feel that way at the time!).",
+    current: "Right now, I'm fully immersed (and maybe a little obsessed) with app development and AI. I get to learn something new almost every day, which keeps me endlessly curious and motivated.",
+    future: "And now, I'm in the process of adding a brand-new hat to the collection: AI Generalist. Not replacing the others, but stacking it on top like my own techy superpower."
+  },
+
+  skills: [
+    "App Store", "Artificial Intelligence (AI)", "Business Administration", 
+    "Communication", "Cross-team Communication", "Customer Relationship Management (CRM)", 
+    "FlutterFlow", "Google Analytics", "Google Workspace", "Invoice Processing", 
+    "Low-Code Development", "Microsoft Excel", "Microsoft Office", 
+    "Microsoft PowerPoint", "Microsoft Word", "Project Management", 
+    "Project Management for Strategic Advantage", "Sage Products", 
+    "Search Engine Optimization (SEO)", "Software Project Management", 
+    "Team Leadership", "Team Management", "Vibe Coding", "Webflow", "WordPress"
+  ],
+
+  skillCategories: {
+    "Development": ["FlutterFlow", "Low-Code Development", "Vibe Coding", "Webflow", "WordPress"],
+    "AI & Analytics": ["Artificial Intelligence (AI)", "Google Analytics", "App Store"],
+    "Project Management": ["Project Management", "Software Project Management", "Team Leadership", "Team Management"],
+    "Microsoft Suite": ["Microsoft Excel", "Microsoft Office", "Microsoft PowerPoint", "Microsoft Word"],
+    "Business Tools": ["Google Workspace", "Customer Relationship Management (CRM)", "Sage Products", "Invoice Processing"],
+    "Communication": ["Communication", "Cross-team Communication", "Business Administration", "Search Engine Optimization (SEO)"]
+  },
+
+  funFacts: [
+    "🎭 I collect different work hats - literally and figuratively!",
+    "🚀 I get excited about learning something new every single day",
+    "🎯 My superpower is making things pretty while they work perfectly",
+    "🧠 Currently obsessed with AI (in the best way possible!)"
+  ],
+
+  education: {
+    placeholder: "PDF certificates and educational documents will be uploaded here. Coming soon!"
+  }
+};
