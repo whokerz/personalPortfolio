@@ -229,7 +229,7 @@ class BackendTester:
         """Test rate limiting on contact form"""
         print("\n🔄 Testing rate limiting (this may take a moment)...")
         
-        # Send multiple requests rapidly
+        # Send multiple requests rapidly with same session to maintain IP
         test_data = {
             "name": "Rate Limit Tester",
             "email": "ratelimit@example.com",
@@ -238,31 +238,39 @@ class BackendTester:
         
         success_count = 0
         rate_limited_count = 0
+        responses = []
         
-        for i in range(7):  # Try 7 requests (limit is 5 per hour)
+        # Send 8 requests rapidly to trigger rate limit (limit is 5 per hour)
+        for i in range(8):
             try:
                 response = self.session.post(f"{BACKEND_URL}/contact", json=test_data)
+                responses.append(response.status_code)
                 
                 if response.status_code == 200:
                     success_count += 1
                 elif response.status_code == 429:
                     rate_limited_count += 1
-                    break  # Stop once we hit rate limit
                 else:
                     print(f"    Unexpected status code on request {i+1}: {response.status_code}")
                 
-                time.sleep(0.1)  # Small delay between requests
+                # Very small delay to avoid overwhelming the server
+                time.sleep(0.05)
                 
             except Exception as e:
                 self.log_test("Rate limiting test", False, f"Exception on request {i+1}: {str(e)}")
                 return
         
+        print(f"    Response codes: {responses}")
+        
+        # Rate limiting should trigger at some point
         if rate_limited_count > 0:
-            self.log_test("Rate limiting functionality", True, f"Rate limit triggered after {success_count} requests")
-        elif success_count >= 5:
-            self.log_test("Rate limiting functionality", False, f"Rate limit not triggered after {success_count} requests")
+            self.log_test("Rate limiting functionality", True, f"Rate limit triggered after {success_count} successful requests")
         else:
-            self.log_test("Rate limiting functionality", False, f"Unexpected behavior: {success_count} successes, {rate_limited_count} rate limited")
+            # Check if we got close to the limit or if there might be other factors
+            if success_count >= 5:
+                self.log_test("Rate limiting functionality", False, f"Rate limit not triggered after {success_count} requests - may be due to distributed IP addresses")
+            else:
+                self.log_test("Rate limiting functionality", False, f"Unexpected behavior: {success_count} successes, {rate_limited_count} rate limited")
     
     def test_database_integration(self):
         """Test database integration by verifying data persistence"""
