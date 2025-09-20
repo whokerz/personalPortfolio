@@ -90,6 +90,84 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+# Rate limiting storage (in production, use Redis)
+rate_limit_storage = {}
+
+def check_rate_limit(ip_address: str, max_requests: int = 5, window_hours: int = 1) -> bool:
+    """Check if IP address has exceeded rate limit"""
+    now = datetime.utcnow()
+    window_start = now - timedelta(hours=window_hours)
+    
+    if ip_address not in rate_limit_storage:
+        rate_limit_storage[ip_address] = []
+    
+    # Remove old requests outside the window
+    rate_limit_storage[ip_address] = [
+        timestamp for timestamp in rate_limit_storage[ip_address] 
+        if timestamp > window_start
+    ]
+    
+    # Check if under limit
+    if len(rate_limit_storage[ip_address]) >= max_requests:
+        return False
+    
+    # Add current request
+    rate_limit_storage[ip_address].append(now)
+    return True
+
+@api_router.post("/contact", response_model=ContactResponse)
+async def submit_contact_form(contact_data: ContactMessageCreate, request: Request):
+    try:
+        # Get client IP address
+        client_ip = request.client.host
+        
+        # Check rate limit
+        if not check_rate_limit(client_ip):
+            raise HTTPException(
+                status_code=429, 
+                detail="Too many requests. Please try again later."
+            )
+        
+        # Create contact message
+        contact_dict = contact_data.dict()
+        contact_obj = ContactMessage(
+            **contact_dict,
+            ip_address=client_ip,
+            user_agent=request.headers.get("user-agent", "")
+        )
+        
+        # Save to database
+        result = await db.contact_messages.insert_one(contact_obj.dict())
+        
+        if result.inserted_id:
+            logger.info(f"New contact message from {contact_data.email} saved with ID: {contact_obj.id}")
+            return ContactResponse(
+                success=True,
+                message="Message sent successfully! I'll get back to you soon.",
+                id=contact_obj.id
+            )
+        else:
+            raise HTTPException(status_code=500, detail="Failed to save message")
+            
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error saving contact message: {str(e)}")
+        raise HTTPException(
+            status_code=500, 
+            detail="Internal server error. Please try again or contact directly."
+        )
+
+@api_router.get("/contact", response_model=List[ContactMessage])
+async def get_contact_messages():
+    """Get all contact messages (for admin use)"""
+    try:
+        messages = await db.contact_messages.find().sort("timestamp", -1).to_list(100)
+        return [ContactMessage(**message) for message in messages]
+    except Exception as e:
+        logger.error(f"Error fetching contact messages: {str(e)}")
+        raise HTTPException(status_code=500, detail="Failed to fetch messages")
+
 # Include the router in the main app
 app.include_router(api_router)
 
