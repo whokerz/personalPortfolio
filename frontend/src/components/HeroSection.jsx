@@ -35,7 +35,7 @@ const HeroSection = ({ data }) => {
           
           <div className="fun-fact-bubble inline-block p-4 rounded-full bg-[#C6DEF1]/30 backdrop-blur-sm border border-[#C6DEF1]/50">
             <p className="text-sm text-gray-700">
-              🎭 Currently collecting hats: AI Generalist is the newest addition!
+              🧠 Currently collecting hats: AI Generalist is the newest addition!
             </p>
           </div>
         </div>
