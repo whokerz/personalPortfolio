@@ -7,7 +7,7 @@ export const portfolioData = {
     email: "kerry@noldor.co.za",
     phone: "+27 64 906 8700",
     whatsapp: "+27649068700",
-    bannerImage: "https://images.unsplash.com/photo-1751182782142-000e62239d85?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw2fHxwYXN0ZWwlMjB3b3Jrc3BhY2V8ZW58MHx8fHwxNzU4Mzc4ODgyfDA&ixlib=rb-4.1.0&q=85"
+    bannerImage: "https://images.unsplash.com/photo-1496167117681-944f702be1f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxnZW9tZXRyaWMlMjBwYXN0ZWwlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc1ODM4MDY0Nnww&ixlib=rb-4.1.0&q=85"
   },
   
   about: {
