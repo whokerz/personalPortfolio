@@ -126,9 +126,18 @@ const ContactSection = ({ data }) => {
                 />
               </div>
 
-              <Button type="submit" className="submit-btn w-full">
-                <Send className="w-4 h-4 mr-2" />
-                Send Message
+              <Button type="submit" className="submit-btn w-full" disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4 mr-2" />
+                    Send Message
+                  </>
+                )}
               </Button>
             </form>
           </div>
