@@ -274,6 +274,9 @@ class BackendTester:
     
     def test_database_integration(self):
         """Test database integration by verifying data persistence"""
+        # Use a fresh session to avoid rate limiting issues
+        fresh_session = requests.Session()
+        
         # Submit a test message
         test_data = {
             "name": "Database Test User",
@@ -283,15 +286,18 @@ class BackendTester:
         
         try:
             # Submit the message
-            post_response = self.session.post(f"{BACKEND_URL}/contact", json=test_data)
+            post_response = fresh_session.post(f"{BACKEND_URL}/contact", json=test_data)
             
             if post_response.status_code == 200:
                 post_data = post_response.json()
                 message_id = post_data.get("id")
                 
                 if message_id:
+                    # Wait a moment for database write
+                    time.sleep(0.5)
+                    
                     # Try to retrieve messages to verify persistence
-                    get_response = self.session.get(f"{BACKEND_URL}/contact")
+                    get_response = fresh_session.get(f"{BACKEND_URL}/contact")
                     
                     if get_response.status_code == 200:
                         messages = get_response.json()
@@ -318,6 +324,8 @@ class BackendTester:
                         self.log_test("Database integration", False, f"Could not retrieve messages: status {get_response.status_code}")
                 else:
                     self.log_test("Database integration", False, "No message ID returned from submission")
+            elif post_response.status_code == 429:
+                self.log_test("Database integration", False, "Rate limited - unable to test database integration due to previous tests")
             else:
                 self.log_test("Database integration", False, f"Message submission failed: status {post_response.status_code}")
                 
