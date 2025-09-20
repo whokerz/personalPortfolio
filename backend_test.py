@@ -177,6 +177,7 @@ class BackendTester:
     
     def test_html_sanitization(self):
         """Test HTML tag removal and XSS prevention"""
+        # Use fresh sessions to avoid rate limiting
         test_cases = [
             {
                 "name": "HTML tags in name",
@@ -197,12 +198,15 @@ class BackendTester:
         ]
         
         for test_case in test_cases:
+            # Use a fresh session for each test to avoid rate limiting
+            fresh_session = requests.Session()
+            
             try:
-                response = self.session.post(f"{BACKEND_URL}/contact", json=test_case["data"])
+                response = fresh_session.post(f"{BACKEND_URL}/contact", json=test_case["data"])
                 
                 if response.status_code == 200:
                     # Check if message was saved by retrieving contact messages
-                    get_response = self.session.get(f"{BACKEND_URL}/contact")
+                    get_response = fresh_session.get(f"{BACKEND_URL}/contact")
                     if get_response.status_code == 200:
                         messages = get_response.json()
                         if messages:
@@ -219,11 +223,16 @@ class BackendTester:
                             self.log_test(f"HTML Sanitization: {test_case['name']}", False, "No messages found to verify sanitization")
                     else:
                         self.log_test(f"HTML Sanitization: {test_case['name']}", False, "Could not retrieve messages to verify sanitization")
+                elif response.status_code == 429:
+                    self.log_test(f"HTML Sanitization: {test_case['name']}", False, "Rate limited - unable to test HTML sanitization")
                 else:
                     self.log_test(f"HTML Sanitization: {test_case['name']}", False, f"Request failed with status: {response.status_code}")
                     
             except Exception as e:
                 self.log_test(f"HTML Sanitization: {test_case['name']}", False, f"Exception: {str(e)}")
+            
+            # Small delay between tests
+            time.sleep(0.2)
     
     def test_rate_limiting(self):
         """Test rate limiting on contact form"""
