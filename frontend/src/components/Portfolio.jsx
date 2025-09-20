@@ -6,6 +6,7 @@ import AboutSection from './AboutSection';
 import SkillsSection from './SkillsSection';
 import EducationSection from './EducationSection';
 import ContactSection from './ContactSection';
+import { Toaster } from './ui/toaster';
 import './Portfolio.css';
 
 const Portfolio = () => {
