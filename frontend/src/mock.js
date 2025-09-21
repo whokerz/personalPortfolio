@@ -46,6 +46,22 @@ export const portfolioData = {
   ],
 
   education: {
-    placeholder: "PDF certificates and educational documents will be uploaded here. Coming soon!"
+    certificates: [
+      {
+        name: "Certificate 1",
+        url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/l9mv6tix_Adobe%20Scan%2020%20Sep%202025.pdf",
+        size: "2.1 MB"
+      },
+      {
+        name: "Certificate 2", 
+        url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/vrzpfhvm_Adobe%20Scan%2020%20Sep%202025%20%282%29.pdf",
+        size: "1.8 MB"
+      },
+      {
+        name: "Certificate 3",
+        url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/zklo76fd_Adobe%20Scan%2020%20Sep%202025%20%281%29.pdf",
+        size: "2.3 MB"
+      }
+    ]
   }
 };
