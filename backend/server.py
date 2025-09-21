@@ -124,6 +124,54 @@ def check_rate_limit(ip_address: str, max_requests: int = 5, window_hours: int =
     rate_limit_storage[ip_address].append(now)
     return True
 
+async def send_notification_email(contact_data: ContactMessageCreate, message_id: str):
+    """Send email notification to Kerry when a new contact message is received"""
+    try:
+        # Email content
+        subject = f"New Contact Form Submission - {contact_data.name}"
+        body = f"""
+        New contact form submission received:
+        
+        Name: {contact_data.name}
+        Email: {contact_data.email}
+        Message: {contact_data.message}
+        
+        Message ID: {message_id}
+        Timestamp: {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')} UTC
+        
+        Please respond to {contact_data.email} directly.
+        """
+        
+        # For now, just log the email content since we don't have SMTP configured
+        logger.info(f"Email notification for new contact message:")
+        logger.info(f"To: kerry@noldor.co.za")
+        logger.info(f"Subject: {subject}")
+        logger.info(f"Body: {body}")
+        
+        # TODO: Configure SMTP settings and uncomment below to actually send emails
+        # smtp_server = "your-smtp-server.com"
+        # smtp_port = 587
+        # smtp_username = "your-username"
+        # smtp_password = "your-password"
+        
+        # msg = MimeMultipart()
+        # msg['From'] = smtp_username
+        # msg['To'] = "kerry@noldor.co.za"
+        # msg['Subject'] = subject
+        # msg.attach(MimeText(body, 'plain'))
+        
+        # server = smtplib.SMTP(smtp_server, smtp_port)
+        # server.starttls()
+        # server.login(smtp_username, smtp_password)
+        # text = msg.as_string()
+        # server.sendmail(smtp_username, "kerry@noldor.co.za", text)
+        # server.quit()
+        
+        return True
+    except Exception as e:
+        logger.error(f"Failed to send notification email: {str(e)}")
+        return False
+
 @api_router.post("/contact", response_model=ContactResponse)
 async def submit_contact_form(contact_data: ContactMessageCreate, request: Request):
     try:
