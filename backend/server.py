@@ -10,6 +10,9 @@ from typing import List, Optional
 import uuid
 from datetime import datetime, timedelta
 import re
+import smtplib
+from email.mime.text import MimeText
+from email.mime.multipart import MimeMultipart
 
 # Configure logging first
 logging.basicConfig(
