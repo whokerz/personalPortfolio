@@ -17,6 +17,14 @@ const HeroSection = ({ data }) => {
       
       <div className="relative z-10 text-center max-w-4xl mx-auto px-6">
         <div className="glass-card p-8 rounded-3xl mb-8">
+          <div className="flex items-center justify-center mb-6">
+            <img 
+              src={data.profile.logo} 
+              alt="Kerry Leigh du Plessis Logo" 
+              className="w-20 h-20 rounded-full shadow-lg"
+            />
+          </div>
+          
           <div className="flex items-center justify-center mb-4">
             <Sparkles className="w-8 h-8 text-[#DBCDF0] mr-2 animate-pulse" />
             <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#DBCDF0] to-[#F2C6DE] bg-clip-text text-transparent">
