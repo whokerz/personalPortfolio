@@ -31,9 +31,6 @@ const AboutSection = ({ data }) => {
               <p className="text-gray-700 leading-relaxed mb-4">
                 {data.journey}
               </p>
-              <p className="text-gray-700 leading-relaxed">
-                {data.growth}
-              </p>
             </div>
 
             <div className="glass-card p-6 rounded-2xl">
@@ -66,24 +63,6 @@ const AboutSection = ({ data }) => {
                     </p>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            <div className="fun-facts-container">
-              <h4 className="text-lg font-semibold mb-4 text-gray-800 text-center">Fun Easter Eggs 🥚</h4>
-              <div className="space-y-3">
-                <div className="easter-egg" title="Click me!">
-                  <span>🎭</span>
-                  <p>I literally collect work hats - my office has 12 different ones!</p>
-                </div>
-                <div className="easter-egg" title="Click me!">
-                  <span>🚀</span>
-                  <p>I get genuinely excited about Monday mornings (weird, I know!)</p>
-                </div>
-                <div className="easter-egg" title="Click me!">
-                  <span>🎯</span>
-                  <p>My code commits often include emoji because why not have fun?</p>
-                </div>
               </div>
             </div>
           </div>
