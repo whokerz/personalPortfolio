@@ -198,6 +198,10 @@ async def submit_contact_form(contact_data: ContactMessageCreate, request: Reque
         
         if result.inserted_id:
             logger.info(f"New contact message from {contact_data.email} saved with ID: {contact_obj.id}")
+            
+            # Send notification email to Kerry
+            await send_notification_email(contact_data, contact_obj.id)
+            
             return ContactResponse(
                 success=True,
                 message="Message sent successfully! I'll get back to you soon.",
