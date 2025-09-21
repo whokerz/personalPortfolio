@@ -21,7 +21,7 @@ const HeroSection = ({ data }) => {
             <img 
               src={data.profile.logo} 
               alt="Kerry Leigh du Plessis Logo" 
-              className="w-20 h-20 rounded-full shadow-lg"
+              className="w-32 h-32 rounded-full shadow-lg"
             />
           </div>
           
