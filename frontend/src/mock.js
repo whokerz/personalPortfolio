@@ -48,19 +48,28 @@ export const portfolioData = {
   education: {
     certificates: [
       {
-        name: "Certificate 1",
+        name: "Business Administration Online Short Course",
+        organization: "Damelin",
+        date: "May 12, 2020",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/l9mv6tix_Adobe%20Scan%2020%20Sep%202025.pdf",
-        size: "2.1 MB"
+        size: "2.1 MB",
+        type: "Certificate of Completion"
       },
       {
-        name: "Certificate 2", 
+        name: "Sage Pastel - Bookkeeping Fundamentals",
+        organization: "Sage University", 
+        date: "August 24, 2017",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/vrzpfhvm_Adobe%20Scan%2020%20Sep%202025%20%282%29.pdf",
-        size: "1.8 MB"
+        size: "1.8 MB",
+        type: "Assessment Certificate"
       },
       {
-        name: "Certificate 3",
+        name: "Project Management for Strategic Advantage",
+        organization: "University of Stellenbosch Business School",
+        date: "April 7, 2017",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/zklo76fd_Adobe%20Scan%2020%20Sep%202025%20%281%29.pdf",
-        size: "2.3 MB"
+        size: "2.3 MB",
+        type: "8 Short Course Credits"
       }
     ]
   }
