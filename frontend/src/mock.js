@@ -48,28 +48,52 @@ export const portfolioData = {
   education: {
     certificates: [
       {
-        name: "Business Administration Online Short Course",
-        organization: "Damelin",
+        id: 1,
+        title: "Business Administration Online Short Course",
+        issuer: "Damelin",
+        year: "2020",
         date: "May 12, 2020",
+        type: "Certificate of Completion",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/l9mv6tix_Adobe%20Scan%2020%20Sep%202025.pdf",
         size: "2.1 MB",
-        type: "Certificate of Completion"
+        category: "Business Administration",
+        description: "Comprehensive business administration fundamentals course"
       },
       {
-        name: "Sage Pastel - Bookkeeping Fundamentals",
-        organization: "Sage University", 
+        id: 2,
+        title: "Sage Pastel - Bookkeeping Fundamentals",
+        issuer: "Sage University", 
+        year: "2017",
         date: "August 24, 2017",
+        type: "Assessment Certificate",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/vrzpfhvm_Adobe%20Scan%2020%20Sep%202025%20%282%29.pdf",
         size: "1.8 MB",
-        type: "Assessment Certificate"
+        category: "Financial Management",
+        description: "Sage Pastel bookkeeping and financial management certification"
       },
       {
-        name: "Project Management for Strategic Advantage",
-        organization: "University of Stellenbosch Business School",
+        id: 3,
+        title: "Project Management for Strategic Advantage",
+        issuer: "University of Stellenbosch Business School",
+        year: "2017",
         date: "April 7, 2017",
+        type: "8 Short Course Credits",
         url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/zklo76fd_Adobe%20Scan%2020%20Sep%202025%20%281%29.pdf",
         size: "2.3 MB",
-        type: "8 Short Course Credits"
+        category: "Project Management",
+        description: "Strategic project management principles and practices"
+      },
+      {
+        id: 4,
+        title: "Generative AI Mastermind Course",
+        issuer: "Outskill",
+        year: "2025",
+        date: "2025",
+        type: "Professional Certificate",
+        url: "https://customer-assets.emergentagent.com/job_pastel-profile/artifacts/eyq7xqe2_Outskill%20-%20Generative%20AI%20Mastermind%20Course.pdf",
+        size: "1.5 MB",
+        category: "Artificial Intelligence",
+        description: "Advanced generative AI and machine learning mastermind certification"
       }
     ]
   }
