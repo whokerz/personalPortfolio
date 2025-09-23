@@ -119,20 +119,33 @@ const EducationSection = ({ data }) => {
                   </div>
 
                   {/* Action Button */}
-                  <Button
-                    className="w-full text-xs py-2"
-                    style={{ 
-                      background: `linear-gradient(135deg, ${colors[index % 4]}, ${colors[(index + 1) % 4]})`,
-                      color: 'white'
-                    }}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openModal(cert);
-                    }}
-                  >
-                    <Eye className="w-3 h-3 mr-1" />
-                    View Certificate
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      className="flex-1 text-xs py-2"
+                      style={{ 
+                        background: `linear-gradient(135deg, ${colors[index % 4]}, ${colors[(index + 1) % 4]})`,
+                        color: 'white'
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(cert);
+                      }}
+                    >
+                      <Eye className="w-3 h-3 mr-1" />
+                      View Details
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="px-3 py-2 border-gray-300"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        window.open(cert.url, '_blank');
+                      }}
+                      title="Open PDF directly"
+                    >
+                      <FileText className="w-3 h-3" />
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}
