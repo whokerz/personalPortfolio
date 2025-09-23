@@ -366,12 +366,44 @@
   box-shadow: 0 8px 20px rgba(219, 205, 240, 0.4);
 }
 
+/* Certificate Cards */
 .certificate-card {
   transition: all 0.3s ease;
 }
 
 .certificate-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-8px);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+/* Modal styles */
+.modal-backdrop {
+  backdrop-filter: blur(8px);
+}
+
+/* Certificate preview decorative elements */
+.certificate-card .preview-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.3;
 }
 
 .certificate-icon {
